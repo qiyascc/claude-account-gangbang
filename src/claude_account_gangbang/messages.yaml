@@ -1,0 +1,58 @@
+handover:
+  head: >-
+    The user continues this same project conversation from several Claude accounts.
+    Below is what was said in the other accounts' chats since this one last saw them.
+    Treat it as earlier turns of this conversation, check git and the live state for
+    work that was under way, and continue without asking for a recap.
+  long: "It is long, so it is in {path}. Read that whole file before answering. Its end:"
+  history: >-
+    The word for word history of all accounts is in {path}. Search it when an older detail
+    matters instead of asking the user.
+  screen: "Said in the other accounts:"
+  dropped: "[{count} older messages were left out]"
+cli:
+  description: One project, several Claude Code accounts, one shared conversation
+  init: register a project with the account you already use
+  add: add another account to a project and sign in
+  remove: take an account out of a project, its files stay
+  run: open the project chat of one account in this terminal
+  start: open the project chats of all accounts in the background
+  stop: close the background chats of a project
+  history: write the full history of all accounts to one file and show its path
+  attach: show the background chat of one account
+  status: list projects, accounts and background chats
+  project: project folder, default is the current folder
+  all: every registered project
+  config_dir: Claude config folder of the account
+  no_login: skip the sign in step
+  no_remote: do not turn on Remote Control for this project
+out:
+  registered: "{project} is registered with account {account} ({path})"
+  added: "Account {account} is added to {project} ({path})"
+  login: "Sign in with account {account}. Use a private browser window if another account is open."
+  first_run: "Next: run `cag run {account}` once, accept the first questions, exit, then `cag start`."
+  restart: "Chats that are already open pick up the hook after a restart."
+  history: "Full history: {path}"
+  removed: "Account {account} is out of {project}. Its folder is kept: {path}"
+  memory_kept: "{path} already exists and was left alone, so memory is not shared for this account."
+  started: "started {session}"
+  running: "already running {session}"
+  stopped: "stopped {session}"
+  empty: "No projects yet. Run `cag init` in a project folder."
+  up: open
+  down: closed
+errors:
+  name: "Account names may only have lowercase letters, digits and dashes: {name}"
+  no_project: "{project} is not registered. Run `cag init` there first."
+  no_folder: "{project} is not a folder"
+  no_account: "Account {account} is not in {project}"
+  exists: "Account {account} is already in {project}"
+  taken: "{path} already belongs to account {account}"
+  other_dir: "Account {account} already uses {path}"
+  nested: "{project} overlaps the registered project {other}"
+  main: "{account} is the first account of {project} and holds the shared files, it cannot be removed"
+  long_path: "The project path is too long: {project}"
+  no_claude: "The claude command was not found. Install Claude Code or set claude_bin in {config}"
+  no_screen: "Install tmux or screen to keep chats open in the background"
+  login: "Sign in did not finish. Try again with `cag add {account}`."
+  settings: "{path} is not valid JSON, fix it first"
